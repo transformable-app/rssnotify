@@ -1,13 +1,24 @@
 packages:
   - '.'
 
+supportedArchitectures:
+  os:
+    - current
+    - linux
+  cpu:
+    - current
+    - x64
+  libc:
+    - glibc
+    - musl
+
 allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
 
 patchedDependencies:
-  '@payloadcms/graphql@3.94.1': patches/@payloadcms__graphql@3.94.1.patch
+  '@payloadcms/graphql@3.94.2': patches/@payloadcms__graphql@3.94.2.patch
   # Adapt copyfiles to the glob promise API.
   copyfiles@2.4.1: patches/copyfiles@2.4.1.patch
   # Preserve structured validation errors across Zod versions.
@@ -19,7 +30,7 @@ overrides:
   'fast-copy': '3.1.0'
   '@babel/core': '>=7.29.6 <8.0.0'
   'file-type': '21.3.4'
-  'fast-xml-parser': '>=5.7.0'
+  'fast-xml-parser': '>=5.11.3'
   'fast-xml-builder': '>=1.1.7'
   esbuild: '0.28.1'
   rollup: '^4.64.5'
@@ -30,7 +41,7 @@ overrides:
   picomatch: '>=4.0.4'
   brace-expansion: '5.0.12'
   nodemailer: '10.1.4'
-  postcss: '8.5.25'
+  postcss: '8.5.34'
   'postcss-selector-parser': '7.1.6'
   fast-uri: '4.2.3'
   qs: '>=6.16.1'
@@ -44,7 +55,7 @@ overrides:
   js-yaml: '5.4.1'
   lodash: '>=4.18.0'
   mongoose: '8.24.7'
-  sharp: '0.35.5'
+  sharp: '0.35.6'
   'source-map-js': '1.2.2'
   vite: '7.3.7'
   happy-dom: '21.0.4'
