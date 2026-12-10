@@ -1,7 +1,7 @@
 # Gemini CLI planning and review
 
 Use Gemini CLI for planning before substantive implementation and for review before handoff.
-Run commands from the repository root.
+Run this workflow from the repository root.
 
 ## Project rules
 
@@ -9,7 +9,7 @@ Run commands from the repository root.
 - Read `README.md` for project behavior, setup, and application-specific conventions.
 - Run `sigmap ask` or `sigmap --query` before code searches.
 - Inspect relevant source files and preserve unrelated changes and existing functionality.
-- Do not assume starter-project paths, scripts, or architecture docs exist; verify them in this repository.
+- Do not assume paths, scripts, or architecture docs exist; verify them in this repository.
 - Keep secrets in environment files outside prompts and supplied context. Never include `.env` contents, tokens, keys, raw auth settings, credential output, or raw database rows.
 
 ## Setup
@@ -34,24 +34,24 @@ On first use, trust this project directory at the workspace prompt. Sign in with
 Before substantive implementation, ask Gemini for a plan:
 
 ```sh
-gemini --approval-mode=plan --prompt 'Plan this task: <task>. Read AGENTS.md, README.md, and relevant code. Return affected files, implementation steps, access-control risks, and focused validation. Do not implement changes.'
+gemini --approval-mode=plan --prompt 'Plan this task: <task>. Start with these reference files: <paths>. Read AGENTS.md, README.md, and code directly relevant to the task. Return affected files, implementation steps, access-control risks, and focused validation. Do not implement changes.'
 ```
 
-Replace `<task>` with the actual requirements and constraints. Give Gemini the nearest reference files and expected behavior. Check the plan against the code before implementation and resolve material gaps. Do not launch another Gemini process from inside a Gemini session; use `/plan <task>` within Gemini instead.
+Replace `<task>` with the actual requirements and constraints and `<paths>` with the nearest reference files, or state that no existing reference applies. Include expected behavior. Check the plan against the code before implementation and resolve material gaps. Do not launch another Gemini process from inside a Gemini session; use `/plan <task>` within Gemini instead.
 
 ## Review
 
 After implementation and focused validation, ask Gemini to review the changes:
 
 ```sh
-gemini --approval-mode=plan --prompt 'Review the current changes. Read AGENTS.md, README.md, git status --short, git diff, and git diff --cached. Inspect relevant untracked files and surrounding code. Report actionable bugs, regressions, access-control issues, and missing tests. Include severity, file, line, and reasoning. Do not edit files. State explicitly if there are no findings.'
+gemini --approval-mode=plan --prompt 'Review this task: <task>. Review only these changed files: <paths>. Validation results: <validation>. Read AGENTS.md and README.md, then inspect the supplied staged and unstaged diffs for those paths. Read listed untracked files directly. Inspect surrounding code or direct callers only to verify a concrete potential issue. Do not audit unrelated changes or scan the repository broadly. Report actionable bugs, regressions, access-control issues, and missing tests caused by these changes. Include severity, file, line, and reasoning. Do not edit files. State explicitly if there are no findings, and list inspection limits.'
 ```
 
-For committed changes, give Gemini the exact base and head revisions. Check each finding against the code, fix confirmed problems within scope, and run relevant validation after fixes. Request another focused review after material fixes. Report unresolved findings and validation limits at handoff. Treat Gemini output as advice, not proof that the code is correct.
+Replace `<task>` with the expected behavior, `<paths>` with the explicit changed files for the task, and `<validation>` with completed checks and checks not run. Include relevant tests and untracked files in the paths. Supply sanitized diffs for the listed files through stdin or the prompt because plan mode can deny Git inspection. Exclude secrets and unrelated changes. For committed changes, give Gemini the exact base and head revisions and limit the diff to the listed paths. For generated files, include the relevant source and generated diff sections. Expand scope only to verify a concrete potential issue. Check findings against the code, fix confirmed problems within scope, and run relevant validation after fixes. Request another focused review after material fixes. Report unresolved findings and validation limits at handoff. Treat Gemini output as advice, not proof that the code is correct.
 
 ## Execution and troubleshooting
 
-- Start Gemini from the repository root so it can read `AGENTS.md`, `GEMINI.md`, `README.md`, and relevant source files.
+- Start Gemini from the repository root so `AGENTS.md`, `GEMINI.md`, `README.md`, and changed files are inside its workspace.
 - Run application commands from their prescribed application directories.
 - For headless planning and review, use `--approval-mode=plan` with `--prompt`.
 - A sandbox run can exit 41 with `When using Gemini API, you must specify the GEMINI_API_KEY environment variable.` This alone does not prove that the user is logged out.
@@ -60,6 +60,8 @@ For committed changes, give Gemini the exact base and head revisions. Check each
 - Plan mode can deny shell commands, scripts, subagents, and Git inspection. If inspection is denied, have the parent agent supply sanitized status, diffs, and relevant code through stdin or prompts. Do not broaden Gemini permissions to bypass these limits.
 - Wait for process completion and a substantive planning or review response before reporting success. During long runs, provide progress updates and poll with the runner's session API. If an interactive session hangs or produces only blank output, stop it cleanly.
 - Report partial reviews, exact blockers, and omitted steps honestly.
+
+If Gemini cannot run, report the exact blocker and the omitted planning or review step. Do not claim that Gemini completed a step without a successful response.
 
 ## Validation
 
