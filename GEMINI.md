@@ -7,6 +7,7 @@ Run commands from the repository root.
 
 - Read `AGENTS.md` first. It is the authoritative project policy, especially for Payload access control, hook transactions, generated types, and admin import maps.
 - Read `README.md` for project behavior, setup, and application-specific conventions.
+- Run `sigmap ask` or `sigmap --query` before code searches.
 - Inspect relevant source files and preserve unrelated changes and existing functionality.
 - Do not assume starter-project paths, scripts, or architecture docs exist; verify them in this repository.
 - Keep secrets in environment files outside prompts and supplied context. Never include `.env` contents, tokens, keys, raw auth settings, credential output, or raw database rows.
