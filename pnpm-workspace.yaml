@@ -18,7 +18,7 @@ allowBuilds:
   unrs-resolver: true
 
 patchedDependencies:
-  '@payloadcms/graphql@3.94.2': patches/@payloadcms__graphql@3.94.2.patch
+  '@payloadcms/graphql@3.96.0': patches/@payloadcms__graphql@3.96.0.patch
   # Adapt copyfiles to the glob promise API.
   copyfiles@2.4.1: patches/copyfiles@2.4.1.patch
   # Preserve structured validation errors across Zod versions.
@@ -35,7 +35,7 @@ overrides:
   'fast-xml-builder': '>=1.1.7'
   esbuild: '0.28.1'
   rollup: '^4.64.5'
-  minimatch: '11.0.8'
+  minimatch: '11.0.10'
   glob: '14.0.6'
   undici: '7.30.1'
   flatted: '>=3.4.2'
@@ -55,7 +55,8 @@ overrides:
   immutable: '>=5.1.8'
   js-yaml: '5.4.1'
   lodash: '>=4.18.0'
-  mongoose: '8.24.10'
+  # Mongoose 9 brings the MongoDB 7.9+ driver fixes for SRV validation and OIDC.
+  mongoose: '9.13.4'
   sharp: '0.35.6'
   'source-map-js': '1.2.2'
   vite: '7.3.7'
