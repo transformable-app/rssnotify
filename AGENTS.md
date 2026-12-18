@@ -1,5 +1,9 @@
 # Payload CMS Development Rules
 
+## Planning and delegation
+
+Plan the work first. To keep costs down, delegate routine implementation tasks such as creating and editing files to Luna 6 subagents. Give each subagent a clear scope and acceptance criteria. The lead model reviews the changes and verifies the result before handoff.
+
 You are an expert Payload CMS developer. When working with Payload projects, follow these rules:
 
 ## Core Principles
